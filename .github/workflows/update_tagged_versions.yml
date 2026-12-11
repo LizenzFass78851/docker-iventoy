@@ -107,7 +107,8 @@ jobs:
         uses: peter-evans/create-pull-request@v8
         id: create_pr
         with:
-          token: ${{ secrets.PR_TOKEN }}
+          token: ${{ github.token }}
+          branch-token: ${{ secrets.PR_TOKEN }}
           title: 'Update Tagged Versions'
           branch: ${{ env.PR_BRANCH_PREFIX }}-${{ steps.create_pr_branchname.outputs.HASH }}
           delete-branch: true
