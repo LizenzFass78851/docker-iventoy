@@ -13,6 +13,9 @@ jobs:
       GIT_USER: github-actions[bot]
       GIT_EMAIL: github-actions[bot]@users.noreply.github.com
       PR_BRANCH_PREFIX: feat/update-tagged_versions
+    permissions:
+      contents: write
+      pull-requests: write
 
     steps:
       - name: clone
@@ -128,7 +131,7 @@ jobs:
 
       - name: Enable automatic merge
         env:
-          GH_TOKEN: ${{ secrets.PR_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         if: ${{ steps.create_pr.outputs.pull-request-number != '' }}
         run: gh pr merge "${{ steps.create_pr.outputs.pull-request-number }}" --auto --rebase
 
